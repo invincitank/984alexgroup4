@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 public class Player : MonoBehaviour
 {
@@ -9,6 +10,9 @@ public class Player : MonoBehaviour
     public float maxY = 3.6f;
     public int lives = 3;
     public GameObject bulletPrefab;
+    public GameObject Heart1;
+    public GameObject Heart2;
+    public GameObject Heart3;
     public Sprite[] idleFrames;
     public Sprite[] walkFrames;
     public Sprite[] shootFrames;
@@ -25,6 +29,25 @@ public class Player : MonoBehaviour
     }
     void Update()
     {
+        if(lives == 3)
+        {
+            gameObject.SetActive(Heart1);
+            gameObject.SetActive(Heart2);
+            gameObject.SetActive(Heart3);
+        }
+        if(lives == 2)
+        {
+            gameObject.SetActive(Heart1);
+            gameObject.SetActive(Heart2);
+        }
+        if(lives == 1)
+        {
+            gameObject.SetActive(Heart1);
+        }
+        if(lives == 0)
+        {
+            Destroy(gameObject);
+        }
         float moveInput = 0;
         if (Input.GetKey(upKey)) { moveInput = 1; }
         if (Input.GetKey(downKey)) { moveInput = -1; }
@@ -49,15 +72,13 @@ public class Player : MonoBehaviour
         {
             sr.sprite = frames[(int)(animTimer * animationSpeed) % frames.Length];
         }
+
     }
     public void TakeDamage()
     {
         lives--;
+        if(lives >= 2)
         hurtTimer = hurtFrames.Length / animationSpeed;
         animTimer = 0;
-        if (lives <= 0)
-        {
-            Destroy(gameObject);
-        }
     }
 }
