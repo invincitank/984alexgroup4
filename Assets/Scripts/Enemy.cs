@@ -10,8 +10,8 @@ public class Enemy : MonoBehaviour
     float distance;
     bool onRight;
     float shootTimer;
-    Player player;                        
-    public void Setup(float startDistance, bool right, Player myPlayer)
+    PlayerScript player;                        
+    public void Setup(float startDistance, bool right, PlayerScript myPlayer)
     {
         distance = startDistance;
         onRight = right;

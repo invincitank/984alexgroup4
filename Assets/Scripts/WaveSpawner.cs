@@ -2,17 +2,16 @@ using UnityEngine;
 public class WaveSpawner : MonoBehaviour
 {
     public Enemy[] enemyPrefabs;
-    public float timeBetweenWaves = 10f; // f = sec
-    public Player leftPlayer;           
-    public Player rightPlayer;           
-    float waveTimer;
+    public PlayerScript leftPlayer;           
+    public PlayerScript rightPlayer;           
+    int enemiesLeft;
     void Update()
     {
-        waveTimer -= Time.deltaTime;
-        if (waveTimer <= 0) // instant waves, no point giving them a breather at the start
+        GameObject[] enemies = GameObject.FindGameObjectsWithTag("Enemy");
+        enemiesLeft = enemies.Length;
+        if(enemiesLeft <= Random.Range(1,4))
         {
             SpawnWave();
-            waveTimer = timeBetweenWaves;
         }
     }
     void SpawnWave()

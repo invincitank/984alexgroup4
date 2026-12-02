@@ -20,7 +20,15 @@ public class EnemyBullet : MonoBehaviour
     {
         if (other.CompareTag("Player"))
         {
-            other.GetComponent<Player>().TakeDamage();
+            other.GetComponent<PlayerScript>().TakeDamage();
+            Destroy(gameObject);
+        }
+        if (other.CompareTag("Shield"))
+        {
+            Destroy(gameObject);
+        }
+        if (other.CompareTag("Shield2"))
+        {
             Destroy(gameObject);
         }
     }

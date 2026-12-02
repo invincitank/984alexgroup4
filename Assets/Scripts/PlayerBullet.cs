@@ -7,8 +7,6 @@ public class PlayerBullet : MonoBehaviour
     void Start()
     {
         if (transform.position.x > 0) { speed = -speed; }
-
-        Destroy(gameObject, 1.05f);   // middle of screen
     }
 
     void Update()
@@ -21,6 +19,22 @@ public class PlayerBullet : MonoBehaviour
         if (other.CompareTag("Enemy"))
         {
             other.GetComponent<Enemy>().TakeDamage();
+            Destroy(gameObject);
+        }
+
+        if (other.CompareTag("BulletPower"))
+        {
+            other.GetComponent<BulletPowerUp>().P1TakeDamage();
+            Destroy(gameObject);
+        }
+        if (other.CompareTag("ShieldPower"))
+        {
+            other.GetComponent<ShieldPowerUp>().P1TakeDamage();
+            Destroy(gameObject);
+        }
+
+        if (other.CompareTag("Shield2"))
+        {
             Destroy(gameObject);
         }
     }

@@ -6,6 +6,11 @@ TagManager:
   tags:
   - Invader
   - Enemy
+  - Ball
+  - Shield
+  - Shield2
+  - BulletPower
+  - ShieldPower
   layers:
   - Default
   - TransparentFX

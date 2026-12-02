@@ -1,0 +1,148 @@
+using System;
+using UnityEngine;
+public class PlayerScript : MonoBehaviour
+{
+    public KeyCode upKey = KeyCode.W;
+    public KeyCode downKey = KeyCode.S;
+    public KeyCode shootKey = KeyCode.D;
+    public float moveSpeed = 6f;
+    public float minY = -4.8f;              // calculating values hurts
+    public float maxY = 3.6f;
+    public int lives = 3;
+    public float bulletCooldown;
+    float bulletTimer;
+    public GameObject bulletPrefab;
+    public GameObject Heart1;
+    public GameObject Heart2;
+    public GameObject Heart3;
+    public GameObject Shield;
+    public Sprite[] idleFrames;
+    public Sprite[] walkFrames;
+    public Sprite[] shootFrames;
+    public Sprite[] hurtFrames;
+    public float animationSpeed = 10f;
+    public float shieldDuration;
+    public float bulletDuration;
+    GameObject bullet;
+    SpriteRenderer sr;
+    float animTimer;
+    float shootTimer;
+    float hurtTimer;
+    public GameObject shieldTime;
+    public GameObject bulletTime;
+    public UnityEngine.UI.Image shieldFill;
+    public UnityEngine.UI.Image bulletFill;
+    public float shieldMax;
+    public float bulletMax;
+    void Start()
+    {
+        sr = GetComponent<SpriteRenderer>();
+        bulletTimer = bulletCooldown;
+    }
+    void Update()
+    {
+        bulletDuration -= Time.deltaTime;
+        bulletFill.fillAmount = bulletDuration / bulletMax;
+        if(bulletDuration <= 0f)
+        {
+            bulletCooldown = 0.67f;
+            bulletTime.SetActive(false);
+        }
+        
+        shieldDuration -= Time.deltaTime;
+        shieldFill.fillAmount = shieldDuration / shieldMax;
+        if(shieldDuration <= 0f)
+        {
+            ShieldDisable();
+            shieldTime.SetActive(false);
+        }
+
+        if(lives == 3)
+        {
+            Heart1.SetActive(true);
+            Heart2.SetActive(true);
+            Heart3.SetActive(true);
+        }
+        else if(lives == 2)
+        {
+            Heart1.SetActive(true);
+            Heart2.SetActive(true);
+            Heart3.SetActive(false);
+        }
+        else if(lives == 1)
+        {
+            Heart1.SetActive(true);
+            Heart2.SetActive(false);
+            Heart3.SetActive(false);
+        }
+        else if(lives == 0)
+        {
+            Heart1.SetActive(false);
+            Heart2.SetActive(false);
+            Heart3.SetActive(false);
+            Destroy(gameObject);
+        }
+
+        bulletTimer -= Time.deltaTime;
+        float moveInput = 0;
+        if (Input.GetKey(upKey)) { moveInput = 1; }
+        if (Input.GetKey(downKey)) { moveInput = -1; }
+        float y = transform.position.y + moveInput * moveSpeed * Time.deltaTime;
+        y = Mathf.Clamp(y, minY, maxY);
+        transform.position = new Vector2(transform.position.x, y);
+        if (Input.GetKeyDown(shootKey) && bulletTimer <= 0f)
+        {
+            bullet = Instantiate(bulletPrefab, transform.position, Quaternion.identity);
+            shootTimer = shootFrames.Length / animationSpeed;   // shooting animations match the speed (thanks youtube and documentation)
+            animTimer = 0; 
+            bulletTimer = bulletCooldown;                                 
+        }
+
+        if(Input.GetKey(shootKey))
+        {
+            Destroy(bullet, 2.5f);
+        }
+        else if(Input.GetKeyUp(shootKey))
+        {
+            Destroy(bullet, 1f);
+        }
+        // animation priority, hurt > everything 
+        animTimer += Time.deltaTime;
+        shootTimer -= Time.deltaTime;
+        hurtTimer -= Time.deltaTime;
+        Sprite[] frames = idleFrames;
+        if (moveInput != 0) { frames = walkFrames; }
+        if (shootTimer > 0) { frames = shootFrames; }
+        if (hurtTimer > 0) { frames = hurtFrames; }
+        if (frames.Length > 0)
+        {
+            sr.sprite = frames[(int)(animTimer * animationSpeed) % frames.Length];
+        }
+
+    }
+    public void TakeDamage()
+    {
+        lives--;
+        hurtTimer = hurtFrames.Length / animationSpeed;
+        animTimer = 0;
+    }
+
+    public void ShieldEnable()
+    {
+        Shield.SetActive(true);
+    }
+    public void ShieldDisable()
+    {
+        Shield.SetActive(false);
+    }
+    public void ShieldDuration()
+    {
+        shieldDuration = 15f;
+        shieldTime.SetActive(true);
+    }
+    public void BulletDuration()
+    {
+        bulletDuration = 10f;
+        bulletTime.SetActive(true);
+    }
+}
