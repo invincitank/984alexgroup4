@@ -42,6 +42,14 @@ public class Ball : MonoBehaviour
             speed = speed * 1.05f;     
             rb.linearVelocity = new Vector2(x, hitOffset).normalized * speed;
         }
+        if (other.CompareTag("Player2"))
+        {
+            float x = 1;
+            if (rb.linearVelocity.x > 0) { x = -1; }
+            float hitOffset = (transform.position.y - other.transform.position.y) / other.bounds.extents.y;
+            speed = speed * 1.05f;     
+            rb.linearVelocity = new Vector2(x, hitOffset).normalized * speed;
+        }
         if (other.CompareTag("Shield"))
         {
             float x = 1;

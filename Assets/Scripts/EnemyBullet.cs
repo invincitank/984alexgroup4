@@ -23,6 +23,11 @@ public class EnemyBullet : MonoBehaviour
             other.GetComponent<PlayerScript>().TakeDamage();
             Destroy(gameObject);
         }
+        if (other.CompareTag("Player2"))
+        {
+            other.GetComponent<PlayerScript>().TakeDamage();
+            Destroy(gameObject);
+        }
         if (other.CompareTag("Shield"))
         {
             Destroy(gameObject);

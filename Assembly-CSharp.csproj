@@ -55,8 +55,10 @@
     <Compile Include="Assets\Scripts\Enemy.cs" />
     <Compile Include="Assets\Scripts\PlayerScript.cs" />
     <Compile Include="Assets\Scripts\HealthDisplay.cs" />
+    <Compile Include="Assets\Scripts\PlayerChargedBullet.cs" />
     <Compile Include="Assets\Scripts\ShieldPowerUp.cs" />
     <Compile Include="Assets\Scripts\EnemyBullet.cs" />
+    <Compile Include="Assets\Scripts\Player2ChargedBullet.cs" />
     <Compile Include="Assets\Scripts\TitleWobble.cs" />
     <Compile Include="Assets\Scripts\PowerSpawner.cs" />
     <Compile Include="Assets\Scripts\MenuManager.cs" />

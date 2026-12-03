@@ -11,6 +11,8 @@ TagManager:
   - Shield2
   - BulletPower
   - ShieldPower
+  - PowerUp
+  - Player2
   layers:
   - Default
   - TransparentFX

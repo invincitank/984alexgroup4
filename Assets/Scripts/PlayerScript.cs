@@ -12,6 +12,7 @@ public class PlayerScript : MonoBehaviour
     public float bulletCooldown;
     float bulletTimer;
     public GameObject bulletPrefab;
+    public GameObject chargedBulletPrefab;
     public GameObject Heart1;
     public GameObject Heart2;
     public GameObject Heart3;
@@ -23,7 +24,10 @@ public class PlayerScript : MonoBehaviour
     public float animationSpeed = 10f;
     public float shieldDuration;
     public float bulletDuration;
+    public float totalCharge = 0f;
+    public float totalChargeNeeded = 5f;
     GameObject bullet;
+    GameObject chargedBullet;
     SpriteRenderer sr;
     float animTimer;
     float shootTimer;
@@ -34,6 +38,7 @@ public class PlayerScript : MonoBehaviour
     public UnityEngine.UI.Image bulletFill;
     public float shieldMax;
     public float bulletMax;
+    public GameObject Charged;
     void Start()
     {
         sr = GetComponent<SpriteRenderer>();
@@ -98,13 +103,22 @@ public class PlayerScript : MonoBehaviour
             bulletTimer = bulletCooldown;                                 
         }
 
-        if(Input.GetKey(shootKey))
-        {
-            Destroy(bullet, 2.5f);
-        }
-        else if(Input.GetKeyUp(shootKey))
+        if(Input.GetKeyDown(shootKey))
         {
             Destroy(bullet, 1f);
+        }
+        if(Input.GetKey(shootKey))
+        {
+            totalCharge += Time.deltaTime;
+            if(totalCharge >= totalChargeNeeded)
+            {
+                Charged.SetActive(true);
+            }
+        }
+        if(Input.GetKeyUp(shootKey))
+        {
+            AttemptShoot();
+            Charged.SetActive(false);
         }
         // animation priority, hurt > everything 
         animTimer += Time.deltaTime;
@@ -119,6 +133,15 @@ public class PlayerScript : MonoBehaviour
             sr.sprite = frames[(int)(animTimer * animationSpeed) % frames.Length];
         }
 
+    }
+    public void AttemptShoot()
+    {
+        if( totalCharge >= totalChargeNeeded)
+        {
+            chargedBullet = Instantiate(chargedBulletPrefab, transform.position, Quaternion.identity);
+            Destroy(chargedBullet, 5f);
+        }
+        totalCharge = 0f;
     }
     public void TakeDamage()
     {

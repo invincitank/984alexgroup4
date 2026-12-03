@@ -114,9 +114,11 @@ MonoBehaviour:
   lives: 3
   bulletCooldown: 0.67
   bulletPrefab: {fileID: 4081594671525471808, guid: 14e8e481a27eefa4189049b0260d2599, type: 3}
+  chargedBulletPrefab: {fileID: 665298213724087361, guid: 1d752bd8a1ee22e49b85a527708f1987, type: 3}
   Heart1: {fileID: 0}
   Heart2: {fileID: 0}
   Heart3: {fileID: 0}
+  Shield: {fileID: 0}
   idleFrames:
   - {fileID: 5905681027756182028, guid: 855eeba14484de84fa47a9df75d58db7, type: 3}
   - {fileID: 2013725081197864288, guid: 855eeba14484de84fa47a9df75d58db7, type: 3}
@@ -133,6 +135,16 @@ MonoBehaviour:
   - {fileID: -8946032095977852679, guid: 04c34aa95a35e834da536cf519231326, type: 3}
   - {fileID: -1729803902297543450, guid: 04c34aa95a35e834da536cf519231326, type: 3}
   animationSpeed: 5
+  shieldDuration: 0
+  bulletDuration: 0
+  totalCharge: 0
+  totalChargeNeeded: 5
+  shieldTime: {fileID: 0}
+  bulletTime: {fileID: 0}
+  shieldFill: {fileID: 0}
+  bulletFill: {fileID: 0}
+  shieldMax: 0
+  bulletMax: 0
 --- !u!61 &116572206010385769
 BoxCollider2D:
   m_ObjectHideFlags: 0
