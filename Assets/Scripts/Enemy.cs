@@ -7,15 +7,19 @@ public class Enemy : MonoBehaviour
     public float shootMin = 10f;
     public float shootMax = 25f;
     public GameObject bulletPrefab;
+    public Sprite[] walkingAnim;
+    public float animationSpeed = 4f;
     float distance;
     bool onRight;
     float shootTimer;
-    PlayerScript player;                        
+    PlayerScript player;
+    SpriteRenderer sr;                       
     public void Setup(float startDistance, bool right, PlayerScript myPlayer)
     {
         distance = startDistance;
         onRight = right;
         player = myPlayer;
+        sr = GetComponent<SpriteRenderer>();
         shootTimer = Random.Range(shootMin, shootMax);
         MoveAlongPath();
     }
