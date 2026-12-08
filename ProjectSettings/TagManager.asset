@@ -13,6 +13,9 @@ TagManager:
   - ShieldPower
   - PowerUp
   - Player2
+  - BallCheck
+  - BallCheckP1
+  - BallCheckP2
   layers:
   - Default
   - TransparentFX

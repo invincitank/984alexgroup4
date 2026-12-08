@@ -12,8 +12,15 @@ public class Enemy : MonoBehaviour
     float distance;
     bool onRight;
     float shootTimer;
+<<<<<<< Updated upstream
     PlayerScript player;
     SpriteRenderer sr;                       
+=======
+    float healthRoll;
+    PlayerScript player;   
+    public GameObject HealthOutline; 
+    public bool healthEnemy = false;                    
+>>>>>>> Stashed changes
     public void Setup(float startDistance, bool right, PlayerScript myPlayer)
     {
         distance = startDistance;
@@ -21,6 +28,16 @@ public class Enemy : MonoBehaviour
         player = myPlayer;
         sr = GetComponent<SpriteRenderer>();
         shootTimer = Random.Range(shootMin, shootMax);
+        healthRoll = Random.Range(1,100);
+        if(healthRoll >= 95)
+        {
+            healthEnemy = true;
+        }
+        if(healthEnemy == true)
+        {
+            HealthOutline.SetActive(true);
+        } 
+
         MoveAlongPath();
     }
     void Update()
@@ -43,9 +60,14 @@ public class Enemy : MonoBehaviour
     public void TakeDamage()
     {
         health--;
-        if (health <= 0)
+        if (health <= 0 && healthEnemy == false)
         {
             Destroy(gameObject);
+        }
+        else if (health <= 0 && healthEnemy == true)
+        {
+            Destroy(gameObject);
+            player.HealPlayer();
         }
     }
     void MoveAlongPath()

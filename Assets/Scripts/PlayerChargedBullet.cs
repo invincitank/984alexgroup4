@@ -4,7 +4,6 @@ public class PlayerChargedBullet : MonoBehaviour
 {
     public float speed = 10f;
     public float bulletHealth = 3f;
-    public GameObject Charged;
 
     void Start()
     {

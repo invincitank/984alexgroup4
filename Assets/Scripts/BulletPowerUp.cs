@@ -19,8 +19,6 @@ public class BulletPowerUp : MonoBehaviour
     public Transform spawnPoint1;
     public Transform spawnPoint2;
     public Transform spawnPoint3;
-    public Transform spawnPoint4;
-    public Transform spawnPoint5;
     public GameObject PowerUp;
     PowerSpawner PowerSpawner;
 
@@ -42,9 +40,6 @@ public class BulletPowerUp : MonoBehaviour
             RS1,
             RS2,
             RS3,
-            RS4,
-            RS5,
-
         };
 
         int whichPower = UnityEngine.Random.Range( 0, randomSpawn.Length);
@@ -121,13 +116,5 @@ public class BulletPowerUp : MonoBehaviour
     public void RS3()
     {
         spawnPoint = spawnPoint3;
-    }
-    public void RS4()
-    {
-        spawnPoint = spawnPoint4;
-    }
-    public void RS5()
-    {
-        spawnPoint = spawnPoint5;
     }
 }

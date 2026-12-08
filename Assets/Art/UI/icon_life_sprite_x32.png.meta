@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: a1e700a966974e54d87bb4263a246829
+guid: 3327738e3c1002d439fbf868f063134c
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -7754988575891523622
-    second: timer_0
+      213: -4789839267786625069
+    second: icon_life_sprite_x32_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -46,7 +46,7 @@ TextureImporter:
   nPOTScale: 0
   lightmap: 0
   compressionQuality: 50
-  spriteMode: 1
+  spriteMode: 2
   spriteExtrude: 1
   spriteMeshType: 1
   alignment: 0
@@ -113,13 +113,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: timer_0
+      name: icon_life_sprite_x32_0
       rect:
         serializedVersion: 2
-        x: 62
-        y: 62
-        width: 900
-        height: 900
+        x: 31
+        y: 63
+        width: 450
+        height: 386
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -128,8 +128,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: ad7f5c85afeb06490800000000000000
-      internalID: -7754988575891523622
+      spriteID: 3df6c584092178db0800000000000000
+      internalID: -4789839267786625069
       vertices: []
       indices: 
       edges: []
@@ -138,7 +138,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 5e97eb03825dee720800000000000000
+    spriteID: 
     internalID: 0
     vertices: []
     indices: 
@@ -148,7 +148,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      timer_0: -7754988575891523622
+      icon_life_sprite_x32_0: -4789839267786625069
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
