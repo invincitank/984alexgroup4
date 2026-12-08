@@ -7,20 +7,17 @@ public class Enemy : MonoBehaviour
     public float shootMin = 10f;
     public float shootMax = 25f;
     public GameObject bulletPrefab;
-    public Sprite[] walkingAnim;
-    public float animationSpeed = 4f;
+    public Sprite[] walkingFrames;
+    float animTimer;
+    public float animationSpeed = 2f;
     float distance;
     bool onRight;
     float shootTimer;
-<<<<<<< Updated upstream
-    PlayerScript player;
-    SpriteRenderer sr;                       
-=======
     float healthRoll;
-    PlayerScript player;   
+    PlayerScript player;
+    public SpriteRenderer sr;   
     public GameObject HealthOutline; 
     public bool healthEnemy = false;                    
->>>>>>> Stashed changes
     public void Setup(float startDistance, bool right, PlayerScript myPlayer)
     {
         distance = startDistance;
@@ -55,6 +52,13 @@ public class Enemy : MonoBehaviour
         {
             Instantiate(bulletPrefab, transform.position, Quaternion.identity);
             shootTimer = Random.Range(shootMin, shootMax);
+        }
+
+        animTimer += Time.deltaTime;
+        Sprite[] frames = walkingFrames;
+        if (frames.Length > 0)
+        {
+            sr.sprite = frames[(int)(animTimer * animationSpeed) % frames.Length];
         }
     }
     public void TakeDamage()

@@ -7,9 +7,8 @@ public class BulletPowerUp : MonoBehaviour
 {
     public float moveSpeed;
     public float health = 3;
-    public GameObject Sprite1;
-    public GameObject Sprite2;
-    public GameObject Sprite3;
+    public Sprite Sprite1;
+    public Sprite Sprite2;
     float deleteCountdown = 8f;
     float deleteBullet;
     public PlayerScript player1Script;
@@ -21,10 +20,11 @@ public class BulletPowerUp : MonoBehaviour
     public Transform spawnPoint3;
     public GameObject PowerUp;
     PowerSpawner PowerSpawner;
+    SpriteRenderer sr;
 
     void Start()
     {
-
+        sr = gameObject.GetComponent<SpriteRenderer>();
     }
     
     public void DeleteBullet()
@@ -45,7 +45,7 @@ public class BulletPowerUp : MonoBehaviour
         int whichPower = UnityEngine.Random.Range( 0, randomSpawn.Length);
         randomSpawn[whichPower]();
 
-        GetComponent<Rigidbody2D>().linearVelocity = transform.right * moveSpeed;
+        GetComponent<Rigidbody2D>().linearVelocity = Vector2.down * moveSpeed;
         
         deleteBullet -= Time.deltaTime;
         if(deleteBullet <= 0f)
@@ -55,29 +55,17 @@ public class BulletPowerUp : MonoBehaviour
             deleteBullet = 0f;
         }
 
-        if(health == 3)
+        if(health == 2)
         {
-            Sprite1.SetActive(true);
-            Sprite2.SetActive(false);
-            Sprite3.SetActive(false);
-        }
-        else if(health == 2)
-        {
-            Sprite1.SetActive(false);
-            Sprite2.SetActive(true);
-            Sprite3.SetActive(false);
+            sr.sprite = Sprite1;
         }
         else if(health == 1)
         {
-            Sprite1.SetActive(false);
-            Sprite2.SetActive(false);
-            Sprite3.SetActive(true);
+            sr.sprite = Sprite2;
         }
         else if(health == 0)
         {
-            Sprite1.SetActive(false);
-            Sprite2.SetActive(false);
-            Sprite3.SetActive(false);
+            sr.sprite = null;
         }
     }
     public void P1TakeDamage()
