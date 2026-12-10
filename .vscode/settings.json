@@ -67,5 +67,5 @@
         "*.sln": "*.csproj",
         "*.slnx": "*.csproj"
     },
-    "dotnet.defaultSolution": "984alexgroup4-2026-11-25-21-40-01.slnx"
+    "dotnet.defaultSolution": "984alexgroup4.slnx"
 }
