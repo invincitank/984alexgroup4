@@ -10,11 +10,13 @@ public class PowerSpawner : MonoBehaviour
     public Vector2 spawnPoint = new Vector2(0, 20);
     public GameObject BulletPower;
     public GameObject ShieldPower;
+    public GameObject HealPower;
     public float powerTimer = 15f;
     public float minRespawnTime;
     public float maxRespawnTime;
     public BulletPowerUp BulletPowerUp;
     public ShieldPowerUp ShieldPowerUp;
+    public HealPowerUp HealPowerUp;
 
 
     void Start()
@@ -47,12 +49,21 @@ public class PowerSpawner : MonoBehaviour
         }
     }
 
+    void HealthPower()
+    {
+        {
+            HealPower.SetActive(true);
+            HealPowerUp.DeleteHeal();
+        }
+    }
+
     public void PowerRespawn()
     {
         System.Action[] allPowers = new System.Action[]
         {
             BulletSpeed,
             Shield,
+            HealthPower,
 
         };
 

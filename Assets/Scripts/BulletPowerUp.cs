@@ -16,8 +16,6 @@ public class BulletPowerUp : MonoBehaviour
     public Transform powerUp;
     public Transform spawnPoint;
     public Transform spawnPoint1;
-    public Transform spawnPoint2;
-    public Transform spawnPoint3;
     public GameObject PowerUp;
     PowerSpawner PowerSpawner;
     SpriteRenderer sr;
@@ -37,9 +35,7 @@ public class BulletPowerUp : MonoBehaviour
     {
         System.Action[] randomSpawn = new System.Action[]
         {
-            RS1,
-            RS2,
-            RS3,
+            RS1
         };
 
         int whichPower = UnityEngine.Random.Range( 0, randomSpawn.Length);
@@ -77,7 +73,7 @@ public class BulletPowerUp : MonoBehaviour
             player1Script.BulletDuration();
             PowerUp.SetActive(false);
             powerUp.position = spawnPoint.position;
-            health = 3;
+            health = 2;
             
         }
     }
@@ -90,19 +86,11 @@ public class BulletPowerUp : MonoBehaviour
             player2Script.BulletDuration();
             PowerUp.SetActive(false);
             powerUp.position = spawnPoint.position;
-            health = 3;
+            health = 2;
         }
     }
     public void RS1()
     {
         spawnPoint = spawnPoint1;
-    }
-    public void RS2()
-    {
-        spawnPoint = spawnPoint2;
-    }
-    public void RS3()
-    {
-        spawnPoint = spawnPoint3;
     }
 }

@@ -16,6 +16,7 @@ TagManager:
   - BallCheck
   - BallCheckP1
   - BallCheckP2
+  - HealPower
   layers:
   - Default
   - TransparentFX

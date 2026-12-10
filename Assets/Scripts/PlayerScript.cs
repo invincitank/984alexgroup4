@@ -8,8 +8,11 @@ public class PlayerScript : MonoBehaviour
     public float moveSpeed = 6f;
     public float minY = -4.8f;              // calculating values hurts
     public float maxY = 3.6f;
-    public int lives = 6;
+    public int lives = 5;
     public float bulletCooldown;
+    public float iFrames;
+    float iFramesTimer;
+    bool iFrameClear = true;
     float bulletTimer;
     public GameObject bulletPrefab;
     public GameObject chargedBulletPrefab;
@@ -18,7 +21,6 @@ public class PlayerScript : MonoBehaviour
     public GameObject Heart3;
     public GameObject Heart4;
     public GameObject Heart5;
-    public GameObject Heart6;
     public GameObject Shield;
     public Sprite[] idleFrames;
     public Sprite[] walkFrames;
@@ -49,6 +51,15 @@ public class PlayerScript : MonoBehaviour
     }
     void Update()
     {
+        iFramesTimer -= Time.deltaTime;
+        if (iFramesTimer <= 0f)
+        {
+            iFrameClear = true;
+        }
+        else if (iFramesTimer >0f)
+        {
+            iFrameClear = false;
+        }
         bulletDuration -= Time.deltaTime;
         bulletFill.fillAmount = bulletDuration / bulletMax;
         if(bulletDuration <= 0f)
@@ -65,15 +76,6 @@ public class PlayerScript : MonoBehaviour
             shieldTime.SetActive(false);
         }
 
-        if(lives == 6)
-        {
-            Heart1.SetActive(true);
-            Heart2.SetActive(true);
-            Heart3.SetActive(true);
-            Heart4.SetActive(true);
-            Heart5.SetActive(true);
-            Heart6.SetActive(true);
-        }
         if(lives == 5)
         {
             Heart1.SetActive(true);
@@ -81,7 +83,6 @@ public class PlayerScript : MonoBehaviour
             Heart3.SetActive(true);
             Heart4.SetActive(true);
             Heart5.SetActive(true);
-            Heart6.SetActive(false);
         }
         if(lives == 4)
         {
@@ -90,7 +91,6 @@ public class PlayerScript : MonoBehaviour
             Heart3.SetActive(true);
             Heart4.SetActive(true);
             Heart5.SetActive(false);
-            Heart6.SetActive(false);
         }
         if(lives == 3)
         {
@@ -99,7 +99,6 @@ public class PlayerScript : MonoBehaviour
             Heart3.SetActive(true);
             Heart4.SetActive(false);
             Heart5.SetActive(false);
-            Heart6.SetActive(false);
         }
         else if(lives == 2)
         {
@@ -108,7 +107,6 @@ public class PlayerScript : MonoBehaviour
             Heart3.SetActive(false);
             Heart4.SetActive(false);
             Heart5.SetActive(false);
-            Heart6.SetActive(false);
         }
         else if(lives == 1)
         {
@@ -117,7 +115,6 @@ public class PlayerScript : MonoBehaviour
             Heart3.SetActive(false);
             Heart4.SetActive(false);
             Heart5.SetActive(false);
-            Heart6.SetActive(false);
         }
         else if(lives == 0)
         {
@@ -126,7 +123,6 @@ public class PlayerScript : MonoBehaviour
             Heart3.SetActive(false);
             Heart4.SetActive(false);
             Heart5.SetActive(false);
-            Heart6.SetActive(false);
             Destroy(gameObject);
         }
 
@@ -180,6 +176,11 @@ public class PlayerScript : MonoBehaviour
     {
         ++lives;
     }
+    public void IFrames()
+    {
+        iFramesTimer = iFrames;
+
+    }
     public void AttemptShoot()
     {
         if( totalCharge >= totalChargeNeeded)
@@ -191,9 +192,17 @@ public class PlayerScript : MonoBehaviour
     }
     public void TakeDamage()
     {
+        if(iFrameClear == true)
+        {
         --lives;
         hurtTimer = hurtFrames.Length / animationSpeed;
         animTimer = 0;
+        IFrames();
+        }
+        else if(iFrameClear == false)
+        {
+            //flash sprite here
+        }
     }
 
     public void ShieldEnable()
