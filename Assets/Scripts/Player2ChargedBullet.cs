@@ -35,13 +35,18 @@ public class Player2ChargedBullet : MonoBehaviour
 
         if (other.CompareTag("BulletPower"))
         {
-            other.GetComponent<BulletPowerUp>().P1TakeDamage();
+            other.GetComponent<BulletPowerUp>().P2TakeDamage();
             --bulletHealth;
         }
         if (other.CompareTag("ShieldPower"))
         {
-            other.GetComponent<ShieldPowerUp>().P1TakeDamage();
+            other.GetComponent<ShieldPowerUp>().P2TakeDamage();
             --bulletHealth;
+        }
+        if (other.CompareTag("HealPower"))
+        {
+            other.GetComponent<HealPowerUp>().P2TakeDamage();
+            Destroy(gameObject);
         }
 
         if (other.CompareTag("Shield"))

@@ -51,11 +51,7 @@ public class BulletPowerUp : MonoBehaviour
             deleteBullet = 0f;
         }
 
-        if(health == 2)
-        {
-            sr.sprite = Sprite1;
-        }
-        else if(health == 1)
+        if(health == 1)
         {
             sr.sprite = Sprite2;
         }

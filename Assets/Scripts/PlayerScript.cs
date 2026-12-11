@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 public class PlayerScript : MonoBehaviour
 {
     public KeyCode upKey = KeyCode.W;
@@ -51,6 +52,7 @@ public class PlayerScript : MonoBehaviour
     }
     void Update()
     {
+        
         iFramesTimer -= Time.deltaTime;
         if (iFramesTimer <= 0f)
         {
@@ -222,5 +224,10 @@ public class PlayerScript : MonoBehaviour
     {
         bulletDuration = 10f;
         bulletTime.SetActive(true);
+    }
+
+    public void OnDestroy()
+    {
+        SceneManager.LoadScene("WinScreen");
     }
 }

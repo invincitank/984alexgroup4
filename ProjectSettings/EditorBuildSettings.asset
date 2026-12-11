@@ -11,6 +11,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/SampleScene.unity
     guid: 3692059a4889c8b4f86974abe7456504
+  - enabled: 1
+    path: Assets/Scenes/WinScreen.unity
+    guid: f20a8210190159b469bf2ca464a27f44
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   m_UseUCBPForAssetBundles: 0

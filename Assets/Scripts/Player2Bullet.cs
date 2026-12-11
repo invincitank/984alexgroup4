@@ -37,6 +37,11 @@ public class Player2Bullet : MonoBehaviour
             other.GetComponent<ShieldPowerUp>().P2TakeDamage();
             Destroy(gameObject);
         }
+        if (other.CompareTag("HealPower"))
+        {
+            other.GetComponent<HealPowerUp>().P2TakeDamage();
+            Destroy(gameObject);
+        }
 
         if (other.CompareTag("Shield"))
         {
