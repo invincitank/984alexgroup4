@@ -4,7 +4,7 @@
             {
                 "type": "System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089",
                 "key": "buildOutputDirList",
-                "value": "{\"m_Value\":\"C:/Users/jacke/Downloads/GloryBuild5;C:/Users/jacke/Downloads/GloryBuild4;C:/Users/jacke/Downloads/GloryBuild3;C:/Users/jacke/Downloads/GloryBuild2;C:/Users/jacke/Downloads/GloryBuild;C:/Users/jacke/Downloads/GloryHogItch;;;;\"}"
+                "value": "{\"m_Value\":\"C:/Users/Dziugas/Documents/new-game-project/984alexgroup4/GloryHogBuild3;C:/Users/Dziugas/Documents/new-game-project/984alexgroup4/GloryHogBuild2;C:/Users/Dziugas/Documents/new-game-project/984alexgroup4/GloryhogBuild1;C:/Users/Dziugas/Documents/new-game-project/984alexgroup4/GloryhogBuild;C:/Users/jacke/Downloads/GloryBuild5;C:/Users/jacke/Downloads/GloryBuild4;C:/Users/jacke/Downloads/GloryBuild3;C:/Users/jacke/Downloads/GloryBuild2;C:/Users/jacke/Downloads/GloryBuild;C:/Users/jacke/Downloads/GloryHogItch\"}"
             },
             {
                 "type": "System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089",
