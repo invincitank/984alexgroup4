@@ -228,6 +228,16 @@ public class PlayerScript : MonoBehaviour
 
     public void OnDestroy()
     {
+        if (lives > 0) return;
+
+        if (gameObject.name == "Player1")
+        {
+            WinText.winner = "Player 2 Wins!";
+        }
+        else
+        {
+            WinText.winner = "Player 1 Wins!";
+        }
         SceneManager.LoadScene("WinScreen");
     }
 }
