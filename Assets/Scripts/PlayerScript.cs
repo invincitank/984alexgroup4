@@ -3,6 +3,9 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 public class PlayerScript : MonoBehaviour
 {
+    AudioSource damage;
+    AudioSource win;
+    public GameObject WinMusic;
     public KeyCode upKey = KeyCode.W;
     public KeyCode downKey = KeyCode.S;
     public KeyCode shootKey = KeyCode.D;
@@ -49,6 +52,8 @@ public class PlayerScript : MonoBehaviour
     {
         sr = GetComponent<SpriteRenderer>();
         bulletTimer = bulletCooldown;
+        damage = gameObject.GetComponent<AudioSource>();
+        win = WinMusic.GetComponent<AudioSource>();
     }
     void Update()
     {
@@ -199,6 +204,7 @@ public class PlayerScript : MonoBehaviour
         --lives;
         hurtTimer = hurtFrames.Length / animationSpeed;
         animTimer = 0;
+        damage.Play();
         IFrames();
         }
         else if(iFrameClear == false)
@@ -239,5 +245,6 @@ public class PlayerScript : MonoBehaviour
             WinText.winner = "Player 1 Wins!";
         }
         SceneManager.LoadScene("WinScreen");
+        win.Play();
     }
 }

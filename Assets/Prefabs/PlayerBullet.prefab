@@ -13,8 +13,7 @@ GameObject:
   - component: {fileID: 6223608662901856615}
   - component: {fileID: 3063306813201212457}
   - component: {fileID: 2666625263703973994}
-  - component: {fileID: 3337978057534452938}
-  - component: {fileID: 7136044464320818373}
+  - component: {fileID: -1797732121956653936}
   m_Layer: 0
   m_Name: PlayerBullet
   m_TagString: Untagged
@@ -182,19 +181,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerBullet
   speed: 8
---- !u!114 &3337978057534452938
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4081594671525471808}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c1f21008a3a18bb49a6bc29886d23ea6, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: '::'
---- !u!82 &7136044464320818373
+--- !u!82 &-1797732121956653936
 AudioSource:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -206,7 +193,7 @@ AudioSource:
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: 00072215c64ca2249ba0c2e5a6ae5c2e, type: 3}
-  m_PlayOnAwake: 0
+  m_PlayOnAwake: 1
   m_Volume: 1
   m_Pitch: 1
   Loop: 0
